@@ -6,20 +6,20 @@ In this example, the code copies the information from RACE 1 (Human) to add it t
 */
 
 -- PlayerCreateInfo
-REPLACE INTO `playercreateinfo`
-	SELECT race+11, class, map, zone, position_x, position_y, position_z, orientation FROM `playercreateinfo` WHERE race = 1;
+REPLACE INTO `playercreateinfo` (`raceMask`, `classMask`, `map`, `zone`, `position_x`, `position_y`, `position_z`, `orientation`)
+	SELECT raceMask<<11, classMask, map, zone, position_x, position_y, position_z, orientation FROM `playercreateinfo` WHERE raceMask = 1;
 
 -- PlayerLevelStats
 REPLACE INTO `player_levelstats`
 	SELECT race+11, class, `level`, str, agi, sta, inte, spi FROM `player_levelstats` WHERE race = 1;
 
 -- PlayerCreateInfo_Action
-REPLACE INTO `playercreateinfo_action`
-	SELECT race+11, class, button, `action`, `type` FROM `playercreateinfo_action` WHERE race = 1;
+REPLACE INTO `playercreateinfo_action` (`raceMask`, `classMask`, `button`, `action`, `type`)
+	SELECT raceMask<<11, classMask, button, `action`, `type` FROM `playercreateinfo_action` WHERE raceMask = 1;
 
 -- PlayerCreateInfo_Item
-REPLACE INTO `playercreateinfo_item`
-	SELECT race+11, class, itemid, amount FROM `playercreateinfo_item` WHERE race = 1;
+REPLACE INTO `playercreateinfo_item` (`raceMask`, `classMask`, `itemid`, `amount`)
+	SELECT raceMask<<11, classMask, itemid, amount FROM `playercreateinfo_item` WHERE raceMask = 1;
 
 -- PlayerCreateInfo_Spell
 REPLACE INTO `playercreateinfo_spell`
